@@ -1,6 +1,6 @@
 context:
   name: mupdf
-  version: "1.28.6"
+  version: "1.28.7"
 
 package:
   name: ${{ name|lower }}
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://www.mupdf.com/downloads/archive/mupdf-${{ version }}-source.tar.gz
-  sha256: dc85000640a45d90ca9b77b061f6ca67cce0c4d4fbecf8819647baf573eef101
+  sha256: 4052527c5064dc15033f8c2d842665afd409be520c9f52945ef703e5dec9d3ea
   patches:
     - if: osx
       then:
@@ -29,7 +29,7 @@ source:
         - win-def-exports.patch
 
 build:
-  number: 1
+  number: 0
   dynamic_linking:
     missing_dso_allowlist:
       - if: osx
