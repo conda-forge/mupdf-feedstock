@@ -53,7 +53,10 @@ requirements:
     # generated bindings rely on, causing 'PyString_FromString' undeclared
     # errors. Pin below 4.5 until upstream mupdf supports SWIG 4.5.
     - swig <4.5
-    - python-clang <22
+    # libclang 22+ resolves typedef'd structs to their forward declarations,
+    # which breaks mupdf's C++ wrapper generator. The lower bound stops the
+    # solver from falling back to the ancient python-clang 13 (cling) build.
+    - python-clang >=21,<22
     # mupdfwrap.py runs with the build python on unix
     - if: unix
       then: pipcl
@@ -65,7 +68,7 @@ requirements:
         - pip
         - setuptools
         - pipcl
-        - python-clang <22
+        - python-clang >=21,<22
     - if: linux
       then:
         - xorg-libxfixes
