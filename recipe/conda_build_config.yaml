@@ -1,3 +1,11 @@
 # mupdf 1.28.5 uses getentropy(), which needs glibc >= 2.25
 c_stdlib_version:  # [linux]
   - "2.28"         # [linux]
+# mupdf's C++ wrapper generator only works with libclang < 22 (see the
+# python-clang pin in recipe.yaml). clang 22's clang-scan-deps requires
+# libclang13 >= 22, so the clang 22 compilers can't be installed alongside
+# python-clang 21. Keep macOS on clang 21 until upstream supports libclang 22.
+c_compiler_version:    # [osx]
+  - "21"               # [osx]
+cxx_compiler_version:  # [osx]
+  - "21"               # [osx]
